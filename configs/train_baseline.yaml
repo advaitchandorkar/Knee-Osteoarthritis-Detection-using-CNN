@@ -1,0 +1,24 @@
+run:
+  name: baseline
+  seed: 42
+
+data:
+  root_dir: Knee-Dataset
+  splits_csv: data/metadata/splits.csv
+  classes_json: data/metadata/classes.json
+  image_size: 256
+  channels: 1
+  val_size: 0.18
+  test_size: 0.10
+
+train:
+  batch_size: 32
+  epochs: 100
+  learning_rate: 0.001
+  early_stopping_patience: 10
+
+artifacts:
+  runs_root: artifacts/runs
+
+reports:
+  metrics_dir: reports/metrics

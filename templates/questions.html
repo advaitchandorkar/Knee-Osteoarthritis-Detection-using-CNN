@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css?family=Play&display=swap" rel="stylesheet" />
+    <link rel="image" type="image/jpeg" href="/static/images/download.jpg" />
+    <title>Knee Ortho</title>
+    <meta name="theme-color" content="#ffffff" />
+    <style>
+        body {
+            background-image: url('/static/images/bg1.jpg');
+            background-size: cover; /* Adjusts the background image to cover the entire container */
+            background-repeat: no-repeat; /* Prevents the background image from repeating */
+            font-family: 'Play', sans-serif; /* Specifies the font family for the entire page */
+            margin: 0; /* Removes default margin */
+            padding: 0; /* Removes default padding */
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #000000;
+            color: #fff;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <h1 href=" ">Knee Ortho</h1>
+        </div>
+        <div class="navbar-links">
+            <a href="/">Home</a>
+            <a href="/questionnaire">Questionnaire</a>
+        </div>
+    </nav>
+    {% extends "base.html" %} {% block content %}
+    <form id="questionnaire-form">
+        <h1>Knee Osteoarthritis Questionnaire</h1>
+        <div class="question">
+            <label for="q1">Question 1: How severe is your knee pain on a scale of 0 to 10?</label><br>
+            <input type="number" id="q1" name="q1" class="answer-input" min="0" max="10" required>
+        </div>
+        <div class="question">
+            <label for="q2">Question 2: How often do you experience knee stiffness?</label><br>
+            <input type="text" id="q2" name="q2" class="answer-input" required>
+        </div>
+        <div class="question">
+            <label for="q3">Question 3: How does knee osteoarthritis affect your daily activities?</label><br>
+            <textarea id="q3" name="q3" class="answer-input" rows="4" required></textarea>
+        </div>
+        <!-- Add onclick event for form submission -->
+        <button type="button" id="submit-button" class="submit-button">Submit</button>
+    </form>
+    <div id="result">
+        {% if result %}
+            <h2>Analysis Results:</h2>
+            <p><strong>Question 1:</strong> {{ result['q1'] }}</p>
+            <p><strong>Question 2:</strong> {{ result['q2'] }}</p>
+            <p><strong>Question 3:</strong> {{ result['q3'] }}</p>
+        {% endif %}
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Button functionality
+            $('#submit-button').click(function () {
+                var formData = {
+                    q1: $('#q1').val(),
+                    q2: $('#q2').val(),
+                    q3: $('#q3').val()
+                };
+
+                $.ajax({
+                    type: 'POST',
+                    url: '/questionnaire',
+                    data: formData,
+                    dataType: 'json',
+                    encode: true,
+                    success: function (response) {
+                        console.log('Questionnaire submitted successfully');
+                        // Display the result
+                        $('#result').html('<h2>Analysis Results:</h2><p><strong>Question 1:</strong> ' + response.q1 + '</p><p><strong>Question 2:</strong> ' + response.q2 + '</p><p><strong>Question 3:</strong> ' + response.q3 + '</p>');
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error:', error);
+                    }
+                });
+            });
+        });
+    </script>
+    {% endblock %}
+</body>
+</html>

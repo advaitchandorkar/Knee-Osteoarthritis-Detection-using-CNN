@@ -1,0 +1,9 @@
+data/raw/
+data/interim/
+data/processed/
+artifacts/
+*.keras
+*.h5
+__pycache__/
+.venv/
+.ipynb_checkpoints/

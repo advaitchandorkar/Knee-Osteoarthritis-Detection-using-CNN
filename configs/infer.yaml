@@ -1,0 +1,4 @@
+model_path: artifacts/runs/latest/model_best.keras
+image_size: 256
+channels: 1
+classes_json: data/metadata/classes.json

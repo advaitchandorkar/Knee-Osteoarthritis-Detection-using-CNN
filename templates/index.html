@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css?family=Play&display=swap" rel="stylesheet" />
+    <link rel="image" type="image/jpeg" href="/static/images/download.jpg" />
+    <title>Knee Ortho</title>
+    <meta name="theme-color" content="#ffffff" />
+    <style>
+        /* Add your custom CSS styles here */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #333;
+            color: #fff;
+        }
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <h1 href=" ">Knee Ortho</h1>
+        </div>
+        <div class="navbar-links">
+          <a href="/">Home</a>
+          <a href="/questionnaire">Questionnaire</a>
+          
+        </div>
+    </nav>
+
+    <div class="very_main">
+        <header>
+            <div class="top_frame">
+                <h1>Prediction of Knee Osteoarthritis</h1>
+            </div>
+        </header>
+        {% extends "base.html" %} {% block content %}
+        <p class="description">
+            Choose your Knee X-Ray visual file and click "Predict now !!" to get your diagnosis.
+        </p>
+
+        <div>
+            <form id="upload-file" method="post" enctype="multipart/form-data">
+                <label for="imageUpload" class="upload-label">
+                    Upload you X-RAY of knee 
+                </label>
+                <input type="file" name="file" id="imageUpload" accept=".png, .jpg, .jpeg" />
+            </form>
+
+            <div class="image-section" style="display: none">
+                <div class="img-preview">
+                    <div id="imagePreview"></div>
+                </div>
+                <div>
+                    <button type="button" class="upload-label" id="btn-predict">
+                        Predict now !!
+                    </button>
+                </div>
+            </div>
+
+            <div class="loader" style="display: none"></div>
+
+            <h3 id="result">
+                <span> </span>
+            </h3>
+        </div>
+    </div>
+    {% endblock %}
+</body>
+</html>
